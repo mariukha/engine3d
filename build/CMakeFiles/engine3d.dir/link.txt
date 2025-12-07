@@ -1,1 +1,0 @@
-/usr/bin/c++ -Wl,-search_paths_first -Wl,-headerpad_max_install_names CMakeFiles/engine3d.dir/src/main.cpp.o CMakeFiles/engine3d.dir/src/Engine.cpp.o CMakeFiles/engine3d.dir/src/ShapeRenderer.cpp.o -o engine3d  -Wl,-rpath,/usr/local/lib -framework OpenGL /usr/local/lib/libglfw.3.4.dylib /usr/local/lib/libglm.dylib
