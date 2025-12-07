@@ -1,0 +1,3 @@
+/Users/maxmariukha/Desktop/engine3d/build/CMakeFiles/engine3d.dir
+/Users/maxmariukha/Desktop/engine3d/build/CMakeFiles/edit_cache.dir
+/Users/maxmariukha/Desktop/engine3d/build/CMakeFiles/rebuild_cache.dir
