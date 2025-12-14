@@ -3,7 +3,7 @@
 int main(int argc, char** argv) {
     Engine& eng = Engine::instance();
     
-    if (!eng.init(1024, 768, "engine3d")) {
+    if (!eng.init(1024, 768, "engine3d", false)) {
         return -1;
     }
     

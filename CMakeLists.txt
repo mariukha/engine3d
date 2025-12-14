@@ -10,6 +10,7 @@ add_executable(engine3d
     src/main.cpp
     src/Engine.cpp
     src/ShapeRenderer.cpp
+    src/Cube.cpp
 )
 
 target_include_directories(engine3d PRIVATE 

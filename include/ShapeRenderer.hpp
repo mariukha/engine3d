@@ -3,7 +3,7 @@
 class ShapeRenderer {
 public:
     static void drawAxes(float length);
-    static void drawCube(float size);
-    static void drawTeapot(float size);
-    static void drawSphere(float radius);
+    static void drawTriangle();
+    static void drawPoints();
+    static void drawQuad();
 };

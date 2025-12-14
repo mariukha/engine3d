@@ -1,31 +1,32 @@
 #include "Engine.hpp"
 #include "ShapeRenderer.hpp"
-
+#include "Cube.hpp"
 #include <glm/gtc/matrix_transform.hpp>
 #include <glm/gtc/type_ptr.hpp>
 #include <iostream>
+
+static Cube testCube(2.0f);
 
 Engine& Engine::instance() {
     static Engine engine;
     return engine;
 }
 
-bool Engine::init(int width, int height, const char* title) {
+bool Engine::init(int width, int height, const char* title, bool fullscreen) {
     windowWidth = width;
     windowHeight = height;
 
     if (!glfwInit()) {
-        std::cerr << "Failed to initialize GLFW" << std::endl;
         return false;
     }
 
     glfwWindowHint(GLFW_CONTEXT_VERSION_MAJOR, 2);
     glfwWindowHint(GLFW_CONTEXT_VERSION_MINOR, 1);
 
-    window = glfwCreateWindow(width, height, title, nullptr, nullptr);
+    GLFWmonitor* monitor = fullscreen ? glfwGetPrimaryMonitor() : nullptr;
+    window = glfwCreateWindow(width, height, title, monitor, nullptr);
     
     if (!window) {
-        std::cerr << "Failed to create window" << std::endl;
         glfwTerminate();
         return false;
     }
@@ -33,15 +34,12 @@ bool Engine::init(int width, int height, const char* title) {
     glfwMakeContextCurrent(window);
     glfwSetFramebufferSizeCallback(window, framebufferSizeCallback);
     glfwSetKeyCallback(window, keyCallback);
+    glfwSetCursorPosCallback(window, cursorPositionCallback);
+    glfwSetMouseButtonCallback(window, mouseButtonCallback);
 
     glEnable(GL_DEPTH_TEST);
-
-    std::cout << "Engine initialized (GLFW). Controls:" << std::endl;
-    std::cout << " [P] - Toggle Projection" << std::endl;
-    std::cout << " [ESC] - Exit" << std::endl;
-              
-    updateProjection();
     
+    updateProjection();
     return true;
 }
 
@@ -53,25 +51,17 @@ void Engine::setClearColor(float r, float g, float b) {
 }
 
 void Engine::toggleProjection() {
-    if (currentProj == ProjectionType::Perspective) {
-        currentProj = ProjectionType::Orthographic;
-        std::cout << "Projection: Orthographic" << std::endl;
-    } 
-    else {
-        currentProj = ProjectionType::Perspective;
-        std::cout << "Projection: Perspective" << std::endl;
-    }
+    currentProj = (currentProj == ProjectionType::Perspective) 
+        ? ProjectionType::Orthographic 
+        : ProjectionType::Perspective;
     updateProjection();
 }
 
 void Engine::updateProjection() {
     int w, h;
     glfwGetFramebufferSize(window, &w, &h);
-    
-    if (h == 0) {
-        h = 1;
-    }
-    
+    if (h == 0) h = 1;
+
     glMatrixMode(GL_PROJECTION);
     glLoadIdentity();
 
@@ -80,17 +70,9 @@ void Engine::updateProjection() {
 
     if (currentProj == ProjectionType::Perspective) {
         projection = glm::perspective(glm::radians(60.0f), aspect, 0.1f, 100.0f);
-    } 
-    else {
-        float scale = 5.0f;
-        projection = glm::ortho(
-            -scale * aspect, 
-            scale * aspect, 
-            -scale, 
-            scale, 
-            0.1f, 
-            100.0f
-        );
+    } else {
+        float scale = 6.0f;
+        projection = glm::ortho(-scale * aspect, scale * aspect, -scale, scale, 0.1f, 100.0f);
     }
 
     glLoadMatrixf(glm::value_ptr(projection));
@@ -105,13 +87,12 @@ void Engine::run() {
         double deltaTime = currentTime - lastTime;
         lastTime = currentTime;
 
-        update(deltaTime);
+        update(static_cast<float>(deltaTime));
         render();
 
         glfwSwapBuffers(window);
         glfwPollEvents();
     }
-    
     shutdown();
 }
 
@@ -119,24 +100,57 @@ void Engine::render() {
     glClear(GL_COLOR_BUFFER_BIT | GL_DEPTH_BUFFER_BIT);
     glLoadIdentity();
 
-    glTranslatef(0.0f, 0.0f, -15.0f);
-    
-    static float angle = 0.0f;
-    angle += 0.5f;
-    glRotatef(angle, 0.5f, 1.0f, 0.0f);
+    glTranslatef(0.0f, 0.0f, -12.0f);
+    glRotatef(rotX, 1.0f, 0.0f, 0.0f);
+    glRotatef(rotY, 0.0f, 1.0f, 0.0f);
 
     ShapeRenderer::drawAxes(10.0f);
 
-    glColor3f(1.0f, 0.5f, 0.2f);
-    ShapeRenderer::drawCube(2.0f);
+    testCube.draw();
+
+    glPushMatrix();
+        glTranslatef(4.0f, 0.0f, 0.0f);
+        ShapeRenderer::drawTriangle();
+    glPopMatrix();
+
+    glPushMatrix();
+        glTranslatef(-4.0f, 2.0f, 0.0f);
+        ShapeRenderer::drawPoints();
+    glPopMatrix();
+
+    glPushMatrix();
+        glTranslatef(-4.0f, -2.0f, 0.0f);
+        ShapeRenderer::drawQuad();
+    glPopMatrix();
 }
 
-void Engine::update(float dt) {
-}
+void Engine::update(float dt) {}
 
 void Engine::shutdown() {
     glfwDestroyWindow(window);
     glfwTerminate();
+}
+
+void Engine::handleMouseMove(double xpos, double ypos) {
+    if (isMousePressed) {
+        float dx = static_cast<float>(xpos - lastMouseX);
+        float dy = static_cast<float>(ypos - lastMouseY);
+        
+        rotY += dx * 0.5f;
+        rotX += dy * 0.5f;
+    }
+    lastMouseX = xpos;
+    lastMouseY = ypos;
+}
+
+void Engine::handleMouseClick(int button, int action) {
+    if (button == GLFW_MOUSE_BUTTON_LEFT) {
+        if (action == GLFW_PRESS) {
+            isMousePressed = true;
+        } else if (action == GLFW_RELEASE) {
+            isMousePressed = false;
+        }
+    }
 }
 
 void Engine::framebufferSizeCallback(GLFWwindow* window, int width, int height) {
@@ -148,12 +162,15 @@ void Engine::framebufferSizeCallback(GLFWwindow* window, int width, int height) 
 
 void Engine::keyCallback(GLFWwindow* window, int key, int scancode, int action, int mods) {
     if (action == GLFW_PRESS) {
-        if (key == GLFW_KEY_ESCAPE) {
-            glfwSetWindowShouldClose(window, true);
-        }
-        
-        if (key == GLFW_KEY_P) {
-            instance().toggleProjection();
-        }
+        if (key == GLFW_KEY_ESCAPE) glfwSetWindowShouldClose(window, true);
+        if (key == GLFW_KEY_P) instance().toggleProjection();
     }
+}
+
+void Engine::cursorPositionCallback(GLFWwindow* window, double xpos, double ypos) {
+    instance().handleMouseMove(xpos, ypos);
+}
+
+void Engine::mouseButtonCallback(GLFWwindow* window, int button, int action, int mods) {
+    instance().handleMouseClick(button, action);
 }
