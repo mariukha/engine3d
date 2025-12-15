@@ -36,6 +36,8 @@ bool Engine::init(int width, int height, const char* title, bool fullscreen) {
     glfwSetCursorPosCallback(window, cursorPositionCallback);
     glfwSetMouseButtonCallback(window, mouseButtonCallback);
 
+    glfwSetInputMode(window, GLFW_CURSOR, GLFW_CURSOR_DISABLED);
+
     glEnable(GL_DEPTH_TEST);
     
     updateProjection();
@@ -99,6 +101,8 @@ void Engine::render() {
     glClear(GL_COLOR_BUFFER_BIT | GL_DEPTH_BUFFER_BIT);
     glLoadIdentity();
 
+    glm::mat4 view = camera.getViewMatrix();
+    glMultMatrixf(glm::value_ptr(view));
     glTranslatef(0.0f, 0.0f, -15.0f);
 
     ShapeRenderer::drawAxes(10.0f);
@@ -107,6 +111,10 @@ void Engine::render() {
 }
 
 void Engine::update(float dt) {
+    if (glfwGetKey(window, GLFW_KEY_W) == GLFW_PRESS) camera.processKeyboard(0, dt);
+    if (glfwGetKey(window, GLFW_KEY_S) == GLFW_PRESS) camera.processKeyboard(1, dt);
+    if (glfwGetKey(window, GLFW_KEY_A) == GLFW_PRESS) camera.processKeyboard(2, dt);
+    if (glfwGetKey(window, GLFW_KEY_D) == GLFW_PRESS) camera.processKeyboard(3, dt);
     float moveSpeed = 5.0f * dt;
     float rotSpeed = 90.0f * dt;
     float scaleSpeed = 1.0f * dt;
@@ -136,6 +144,17 @@ void Engine::shutdown() {
 }
 
 void Engine::handleMouseMove(double xpos, double ypos) {
+    if (firstMouse) {
+        lastMouseX = xpos;
+        lastMouseY = ypos;
+        firstMouse = false;
+    }
+    float xoffset = static_cast<float>(xpos - lastMouseX);
+    float yoffset = static_cast<float>(lastMouseY - ypos);
+    lastMouseX = xpos;
+    lastMouseY = ypos;
+
+    camera.processMouseMovement(xoffset, yoffset);
 }
 
 void Engine::handleMouseClick(int button, int action) {
