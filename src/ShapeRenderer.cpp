@@ -24,8 +24,7 @@ void ShapeRenderer::drawAxes(float length) {
 
 void ShapeRenderer::drawTriangle() {
     static float verts[] = { -1.0f, 0.0f, 0.0f,  1.0f, 0.0f, 0.0f,  0.0f, 1.5f, 0.0f };
-    static float cols[] =  { 1.0f, 0.0f, 0.0f,  0.0f, 1.0f, 0.0f,  0.0f, 0.0f, 1.0f };
-
+    static float cols[] =  { 0.0f, 1.0f, 0.0f,  0.0f, 1.0f, 0.0f,  0.0f, 1.0f, 0.0f };
     glEnableClientState(GL_VERTEX_ARRAY);
     glEnableClientState(GL_COLOR_ARRAY);
     glVertexPointer(3, GL_FLOAT, 0, verts);

@@ -103,11 +103,25 @@ void Engine::render() {
 
     glm::mat4 view = camera.getViewMatrix();
     glMultMatrixf(glm::value_ptr(view));
-    glTranslatef(0.0f, 0.0f, -15.0f);
 
-    ShapeRenderer::drawAxes(10.0f);
+    ShapeRenderer::drawAxes(20.0f);
 
-    testCube.draw();
+    testCube.draw(); 
+    
+    glPushMatrix();
+        glTranslatef(4.0f, 0.0f, 0.0f);
+        ShapeRenderer::drawTriangle();
+    glPopMatrix();
+
+    glPushMatrix();
+        glTranslatef(-4.0f, 2.0f, 0.0f);
+        ShapeRenderer::drawPoints();
+    glPopMatrix();
+
+    glPushMatrix();
+        glTranslatef(-4.0f, -2.0f, 0.0f);
+        ShapeRenderer::drawQuad();
+    glPopMatrix();
 }
 
 void Engine::update(float dt) {
