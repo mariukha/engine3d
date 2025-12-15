@@ -2,6 +2,7 @@
 
 #include <GLFW/glfw3.h>
 #include <glm/glm.hpp>
+#include "Camera.hpp"
 
 enum class ProjectionType {
     Perspective,
@@ -49,4 +50,7 @@ private:
     double lastMouseY = 0.0;
     float rotX = 0.0f;
     float rotY = 0.0f;
+
+    Camera camera;
+    bool firstMouse = true;
 };
