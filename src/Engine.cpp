@@ -3,7 +3,6 @@
 #include "Cube.hpp"
 #include <glm/gtc/matrix_transform.hpp>
 #include <glm/gtc/type_ptr.hpp>
-#include <iostream>
 
 static Cube testCube(2.0f);
 
@@ -100,31 +99,36 @@ void Engine::render() {
     glClear(GL_COLOR_BUFFER_BIT | GL_DEPTH_BUFFER_BIT);
     glLoadIdentity();
 
-    glTranslatef(0.0f, 0.0f, -12.0f);
-    glRotatef(rotX, 1.0f, 0.0f, 0.0f);
-    glRotatef(rotY, 0.0f, 1.0f, 0.0f);
+    glTranslatef(0.0f, 0.0f, -15.0f);
 
     ShapeRenderer::drawAxes(10.0f);
 
     testCube.draw();
-
-    glPushMatrix();
-        glTranslatef(4.0f, 0.0f, 0.0f);
-        ShapeRenderer::drawTriangle();
-    glPopMatrix();
-
-    glPushMatrix();
-        glTranslatef(-4.0f, 2.0f, 0.0f);
-        ShapeRenderer::drawPoints();
-    glPopMatrix();
-
-    glPushMatrix();
-        glTranslatef(-4.0f, -2.0f, 0.0f);
-        ShapeRenderer::drawQuad();
-    glPopMatrix();
 }
 
-void Engine::update(float dt) {}
+void Engine::update(float dt) {
+    float moveSpeed = 5.0f * dt;
+    float rotSpeed = 90.0f * dt;
+    float scaleSpeed = 1.0f * dt;
+
+    if (glfwGetKey(window, GLFW_KEY_UP) == GLFW_PRESS)    testCube.position.y += moveSpeed;
+    if (glfwGetKey(window, GLFW_KEY_DOWN) == GLFW_PRESS)  testCube.position.y -= moveSpeed;
+    if (glfwGetKey(window, GLFW_KEY_RIGHT) == GLFW_PRESS) testCube.position.x += moveSpeed;
+    if (glfwGetKey(window, GLFW_KEY_LEFT) == GLFW_PRESS)  testCube.position.x -= moveSpeed;
+    if (glfwGetKey(window, GLFW_KEY_RIGHT_BRACKET) == GLFW_PRESS) testCube.position.z -= moveSpeed;
+    if (glfwGetKey(window, GLFW_KEY_BACKSLASH) == GLFW_PRESS)     testCube.position.z += moveSpeed;
+
+    if (glfwGetKey(window, GLFW_KEY_Q) == GLFW_PRESS) testCube.rotation.x += rotSpeed;
+    if (glfwGetKey(window, GLFW_KEY_E) == GLFW_PRESS) testCube.rotation.x -= rotSpeed;
+    if (glfwGetKey(window, GLFW_KEY_Z) == GLFW_PRESS) testCube.rotation.y += rotSpeed;
+    if (glfwGetKey(window, GLFW_KEY_X) == GLFW_PRESS) testCube.rotation.y -= rotSpeed;
+
+    if (glfwGetKey(window, GLFW_KEY_EQUAL) == GLFW_PRESS) testCube.scale += glm::vec3(scaleSpeed);
+    if (glfwGetKey(window, GLFW_KEY_MINUS) == GLFW_PRESS) {
+        testCube.scale -= glm::vec3(scaleSpeed);
+        if (testCube.scale.x < 0.1f) testCube.scale = glm::vec3(0.1f);
+    }
+}
 
 void Engine::shutdown() {
     glfwDestroyWindow(window);
@@ -132,15 +136,6 @@ void Engine::shutdown() {
 }
 
 void Engine::handleMouseMove(double xpos, double ypos) {
-    if (isMousePressed) {
-        float dx = static_cast<float>(xpos - lastMouseX);
-        float dy = static_cast<float>(ypos - lastMouseY);
-        
-        rotY += dx * 0.5f;
-        rotX += dy * 0.5f;
-    }
-    lastMouseX = xpos;
-    lastMouseY = ypos;
 }
 
 void Engine::handleMouseClick(int button, int action) {

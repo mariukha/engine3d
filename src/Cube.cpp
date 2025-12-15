@@ -1,5 +1,4 @@
 #include "Cube.hpp"
-#include <GLFW/glfw3.h>
 
 static const float vertices[] = {
     -0.5f, -0.5f,  0.5f,   0.5f, -0.5f,  0.5f,   0.5f,  0.5f,  0.5f,  -0.5f,  0.5f,  0.5f,
@@ -39,8 +38,14 @@ static const unsigned char indices[] = {
 
 Cube::Cube(float size) : size(size) {}
 
-void Cube::draw() const {
+void Cube::update(float dt) {
+}
+
+void Cube::draw() {
     glPushMatrix();
+    
+    applyTransformations();
+    
     glScalef(size, size, size);
 
     glEnableClientState(GL_VERTEX_ARRAY);

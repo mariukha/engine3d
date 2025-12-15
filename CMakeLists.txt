@@ -17,6 +17,8 @@ target_include_directories(engine3d PRIVATE
     ${CMAKE_CURRENT_SOURCE_DIR}/include
 )
 
+target_compile_definitions(engine3d PRIVATE GL_SILENCE_DEPRECATION)
+
 target_link_libraries(engine3d PRIVATE 
     OpenGL::GL 
     glfw
