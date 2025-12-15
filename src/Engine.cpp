@@ -3,7 +3,6 @@
 #include "Cube.hpp"
 #include <glm/gtc/matrix_transform.hpp>
 #include <glm/gtc/type_ptr.hpp>
-#include <iostream>
 
 static Cube testCube(2.0f);
 
@@ -104,25 +103,11 @@ void Engine::render() {
 
     glm::mat4 view = camera.getViewMatrix();
     glMultMatrixf(glm::value_ptr(view));
+    glTranslatef(0.0f, 0.0f, -15.0f);
 
     ShapeRenderer::drawAxes(10.0f);
 
     testCube.draw();
-
-    glPushMatrix();
-        glTranslatef(4.0f, 0.0f, 0.0f);
-        ShapeRenderer::drawTriangle();
-    glPopMatrix();
-
-    glPushMatrix();
-        glTranslatef(-4.0f, 2.0f, 0.0f);
-        ShapeRenderer::drawPoints();
-    glPopMatrix();
-
-    glPushMatrix();
-        glTranslatef(-4.0f, -2.0f, 0.0f);
-        ShapeRenderer::drawQuad();
-    glPopMatrix();
 }
 
 void Engine::update(float dt) {
@@ -130,6 +115,27 @@ void Engine::update(float dt) {
     if (glfwGetKey(window, GLFW_KEY_S) == GLFW_PRESS) camera.processKeyboard(1, dt);
     if (glfwGetKey(window, GLFW_KEY_A) == GLFW_PRESS) camera.processKeyboard(2, dt);
     if (glfwGetKey(window, GLFW_KEY_D) == GLFW_PRESS) camera.processKeyboard(3, dt);
+    float moveSpeed = 5.0f * dt;
+    float rotSpeed = 90.0f * dt;
+    float scaleSpeed = 1.0f * dt;
+
+    if (glfwGetKey(window, GLFW_KEY_UP) == GLFW_PRESS)    testCube.position.y += moveSpeed;
+    if (glfwGetKey(window, GLFW_KEY_DOWN) == GLFW_PRESS)  testCube.position.y -= moveSpeed;
+    if (glfwGetKey(window, GLFW_KEY_RIGHT) == GLFW_PRESS) testCube.position.x += moveSpeed;
+    if (glfwGetKey(window, GLFW_KEY_LEFT) == GLFW_PRESS)  testCube.position.x -= moveSpeed;
+    if (glfwGetKey(window, GLFW_KEY_RIGHT_BRACKET) == GLFW_PRESS) testCube.position.z -= moveSpeed;
+    if (glfwGetKey(window, GLFW_KEY_BACKSLASH) == GLFW_PRESS)     testCube.position.z += moveSpeed;
+
+    if (glfwGetKey(window, GLFW_KEY_Q) == GLFW_PRESS) testCube.rotation.x += rotSpeed;
+    if (glfwGetKey(window, GLFW_KEY_E) == GLFW_PRESS) testCube.rotation.x -= rotSpeed;
+    if (glfwGetKey(window, GLFW_KEY_Z) == GLFW_PRESS) testCube.rotation.y += rotSpeed;
+    if (glfwGetKey(window, GLFW_KEY_X) == GLFW_PRESS) testCube.rotation.y -= rotSpeed;
+
+    if (glfwGetKey(window, GLFW_KEY_EQUAL) == GLFW_PRESS) testCube.scale += glm::vec3(scaleSpeed);
+    if (glfwGetKey(window, GLFW_KEY_MINUS) == GLFW_PRESS) {
+        testCube.scale -= glm::vec3(scaleSpeed);
+        if (testCube.scale.x < 0.1f) testCube.scale = glm::vec3(0.1f);
+    }
 }
 
 void Engine::shutdown() {
