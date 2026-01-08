@@ -53,5 +53,16 @@ private:
 
     Camera camera;
     bool firstMouse = true;
+
+    bool isWarnModel = false;
+    float lightPos[4] = {2.0f, 5.0f, 5.0f, 1.0f};
+    float ambientColor[4] = {0.2f, 0.2f, 0.2f, 1.0f};
+    float diffuseColor[4] = {0.8f, 0.8f, 0.8f, 1.0f};
+    float specularColor[4] = {1.0f, 1.0f, 1.0f, 1.0f};
+
+    float spotDir[3] = {0.0f, -1.0f, 0.0f};
+    float spotCutoff = 30.0f;
+    float spotExponent = 50.0f;
+};
     bool isSmoothShading = true;
 };
