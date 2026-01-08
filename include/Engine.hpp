@@ -63,6 +63,5 @@ private:
     float spotDir[3] = {0.0f, -1.0f, 0.0f};
     float spotCutoff = 30.0f;
     float spotExponent = 50.0f;
-};
     bool isSmoothShading = true;
 };
