@@ -53,4 +53,5 @@ private:
 
     Camera camera;
     bool firstMouse = true;
+    bool isSmoothShading = true;
 };
