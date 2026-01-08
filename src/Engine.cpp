@@ -39,6 +39,10 @@ bool Engine::init(int width, int height, const char* title, bool fullscreen) {
     glfwSetInputMode(window, GLFW_CURSOR, GLFW_CURSOR_DISABLED);
 
     glEnable(GL_DEPTH_TEST);
+    glEnable(GL_LIGHTING);
+    glEnable(GL_LIGHT0);
+    glEnable(GL_COLOR_MATERIAL);
+    glColorMaterial(GL_FRONT_AND_BACK, GL_AMBIENT_AND_DIFFUSE);
     
     updateProjection();
     return true;
@@ -103,6 +107,19 @@ void Engine::render() {
 
     glm::mat4 view = camera.getViewMatrix();
     glMultMatrixf(glm::value_ptr(view));
+
+    glLightModelfv(GL_LIGHT_MODEL_AMBIENT, ambientColor);
+    glLightfv(GL_LIGHT0, GL_POSITION, lightPos);
+    glLightfv(GL_LIGHT0, GL_DIFFUSE, diffuseColor);
+    glLightfv(GL_LIGHT0, GL_SPECULAR, specularColor);
+
+    if (isWarnModel) {
+        glLightfv(GL_LIGHT0, GL_SPOT_DIRECTION, spotDir);
+        glLightf(GL_LIGHT0, GL_SPOT_CUTOFF, spotCutoff);
+        glLightf(GL_LIGHT0, GL_SPOT_EXPONENT, spotExponent);
+    } else {
+        glLightf(GL_LIGHT0, GL_SPOT_CUTOFF, 180.0f);
+    }
 
     ShapeRenderer::drawAxes(20.0f);
 
@@ -192,6 +209,7 @@ void Engine::keyCallback(GLFWwindow* window, int key, int scancode, int action, 
     if (action == GLFW_PRESS) {
         if (key == GLFW_KEY_ESCAPE) glfwSetWindowShouldClose(window, true);
         if (key == GLFW_KEY_P) instance().toggleProjection();
+        if (key == GLFW_KEY_K) instance().isWarnModel = !instance().isWarnModel;
     }
 }
 
