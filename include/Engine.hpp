@@ -64,3 +64,5 @@ private:
     float spotCutoff = 30.0f;
     float spotExponent = 50.0f;
 };
+    bool isSmoothShading = true;
+};

@@ -43,6 +43,10 @@ bool Engine::init(int width, int height, const char* title, bool fullscreen) {
     glEnable(GL_LIGHT0);
     glEnable(GL_COLOR_MATERIAL);
     glColorMaterial(GL_FRONT_AND_BACK, GL_AMBIENT_AND_DIFFUSE);
+    glEnable(GL_LIGHTING); 
+    glEnable(GL_LIGHT0);  
+    glEnable(GL_NORMALIZE); 
+    glShadeModel(GL_SMOOTH);
     
     updateProjection();
     return true;
@@ -210,6 +214,10 @@ void Engine::keyCallback(GLFWwindow* window, int key, int scancode, int action, 
         if (key == GLFW_KEY_ESCAPE) glfwSetWindowShouldClose(window, true);
         if (key == GLFW_KEY_P) instance().toggleProjection();
         if (key == GLFW_KEY_K) instance().isWarnModel = !instance().isWarnModel;
+        if (key == GLFW_KEY_L) {
+            instance().isSmoothShading = !instance().isSmoothShading;
+            glShadeModel(instance().isSmoothShading ? GL_SMOOTH : GL_FLAT);
+        }
     }
 }
 
