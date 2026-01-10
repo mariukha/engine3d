@@ -1,10 +1,14 @@
 #include "Engine.hpp"
 #include "ShapeRenderer.hpp"
 #include "Cube.hpp"
+#include "Pyramid.hpp"
+#include "Sphere.hpp"
 #include <glm/gtc/matrix_transform.hpp>
 #include <glm/gtc/type_ptr.hpp>
 
 static Cube testCube(2.0f);
+static Pyramid testPyramid(1.5f);
+static Sphere testSphere(1.5f, 36, 18);
 
 Engine& Engine::instance() {
     static Engine engine;
@@ -125,22 +129,13 @@ void Engine::render() {
 
     ShapeRenderer::drawAxes(20.0f);
 
-    testCube.draw(); 
-    
-    glPushMatrix();
-        glTranslatef(4.0f, 0.0f, 0.0f);
-        ShapeRenderer::drawTriangle();
-    glPopMatrix();
+    testCube.draw();
 
-    glPushMatrix();
-        glTranslatef(-4.0f, 2.0f, 0.0f);
-        ShapeRenderer::drawPoints();
-    glPopMatrix();
+    testSphere.position = glm::vec3(5.0f, 0.0f, -5.0f);
+    testSphere.draw();
 
-    glPushMatrix();
-        glTranslatef(-4.0f, -2.0f, 0.0f);
-        ShapeRenderer::drawQuad();
-    glPopMatrix();
+    testPyramid.position = glm::vec3(-5.0f, -3.0f, 0.0f);
+    testPyramid.draw();
 }
 
 void Engine::update(float dt) {

@@ -61,7 +61,7 @@ private:
     float specularColor[4] = {1.0f, 1.0f, 1.0f, 1.0f};
 
     float spotDir[3] = {0.0f, -1.0f, 0.0f};
-    float spotCutoff = 30.0f;
-    float spotExponent = 50.0f;
+    float spotCutoff = 45.0f;
+    float spotExponent = 5.0f;
     bool isSmoothShading = true;
 };
