@@ -11,7 +11,9 @@ add_executable(engine3d
     src/Engine.cpp
     src/ShapeRenderer.cpp
     src/Cube.cpp
+    src/Pyramid.cpp
     src/Camera.cpp
+    src/Sphere.cpp
 )
 
 target_include_directories(engine3d PRIVATE 

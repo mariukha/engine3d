@@ -20,8 +20,8 @@ public:
     void setClearColor(float r, float g, float b);
     void toggleProjection();
 
-    int getWidth() const { return windowWidth; }
-    int getHeight() const { return windowHeight; }
+    int getWidth() const;
+    int getHeight() const;
 
     void handleMouseMove(double xpos, double ypos);
     void handleMouseClick(int button, int action);
@@ -43,7 +43,10 @@ private:
     int windowHeight = 600;
 
     ProjectionType currentProj = ProjectionType::Perspective;
-    float clearR = 0.2f, clearG = 0.2f, clearB = 0.2f;
+
+    float clearR = 0.2f;
+    float clearG = 0.2f;
+    float clearB = 0.2f;
 
     bool isMousePressed = false;
     double lastMouseX = 0.0;
@@ -55,13 +58,15 @@ private:
     bool firstMouse = true;
 
     bool isWarnModel = false;
+
     float lightPos[4] = {2.0f, 5.0f, 5.0f, 1.0f};
     float ambientColor[4] = {0.2f, 0.2f, 0.2f, 1.0f};
     float diffuseColor[4] = {0.8f, 0.8f, 0.8f, 1.0f};
     float specularColor[4] = {1.0f, 1.0f, 1.0f, 1.0f};
 
     float spotDir[3] = {0.0f, -1.0f, 0.0f};
-    float spotCutoff = 30.0f;
-    float spotExponent = 50.0f;
+    float spotCutoff = 45.0f;
+    float spotExponent = 5.0f;
+
     bool isSmoothShading = true;
 };

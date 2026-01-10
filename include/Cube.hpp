@@ -1,12 +1,10 @@
 #pragma once
-#include "GameObject.hpp"
 
-class Cube : public GameObject {
+#include "MeshObject.hpp"
+
+class Cube : public MeshObject {
 public:
     Cube(float size = 1.0f);
-    void draw() override;
-    void update(float dt) override;
 
-private:
-    float size;
+    void update(float dt) override;
 };

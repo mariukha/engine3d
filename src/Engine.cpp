@@ -1,14 +1,26 @@
 #include "Engine.hpp"
 #include "ShapeRenderer.hpp"
 #include "Cube.hpp"
+#include "Pyramid.hpp"
+#include "Sphere.hpp"
 #include <glm/gtc/matrix_transform.hpp>
 #include <glm/gtc/type_ptr.hpp>
 
 static Cube testCube(2.0f);
+static Pyramid testPyramid(1.5f);
+static Sphere testSphere(1.5f, 36, 18);
 
 Engine& Engine::instance() {
     static Engine engine;
     return engine;
+}
+
+int Engine::getWidth() const {
+    return windowWidth;
+}
+
+int Engine::getHeight() const {
+    return windowHeight;
 }
 
 bool Engine::init(int width, int height, const char* title, bool fullscreen) {
@@ -24,7 +36,7 @@ bool Engine::init(int width, int height, const char* title, bool fullscreen) {
 
     GLFWmonitor* monitor = fullscreen ? glfwGetPrimaryMonitor() : nullptr;
     window = glfwCreateWindow(width, height, title, monitor, nullptr);
-    
+
     if (!window) {
         glfwTerminate();
         return false;
@@ -35,7 +47,6 @@ bool Engine::init(int width, int height, const char* title, bool fullscreen) {
     glfwSetKeyCallback(window, keyCallback);
     glfwSetCursorPosCallback(window, cursorPositionCallback);
     glfwSetMouseButtonCallback(window, mouseButtonCallback);
-
     glfwSetInputMode(window, GLFW_CURSOR, GLFW_CURSOR_DISABLED);
 
     glEnable(GL_DEPTH_TEST);
@@ -45,7 +56,7 @@ bool Engine::init(int width, int height, const char* title, bool fullscreen) {
     glColorMaterial(GL_FRONT_AND_BACK, GL_AMBIENT_AND_DIFFUSE);
     glEnable(GL_NORMALIZE);
     glShadeModel(GL_SMOOTH);
-    
+
     updateProjection();
     return true;
 }
@@ -58,21 +69,26 @@ void Engine::setClearColor(float r, float g, float b) {
 }
 
 void Engine::toggleProjection() {
-    currentProj = (currentProj == ProjectionType::Perspective) 
-        ? ProjectionType::Orthographic 
-        : ProjectionType::Perspective;
+    if (currentProj == ProjectionType::Perspective) {
+        currentProj = ProjectionType::Orthographic;
+    } else {
+        currentProj = ProjectionType::Perspective;
+    }
     updateProjection();
 }
 
 void Engine::updateProjection() {
     int w, h;
     glfwGetFramebufferSize(window, &w, &h);
-    if (h == 0) h = 1;
+
+    if (h == 0) {
+        h = 1;
+    }
 
     glMatrixMode(GL_PROJECTION);
     glLoadIdentity();
 
-    float aspect = (float)w / (float)h;
+    float aspect = static_cast<float>(w) / static_cast<float>(h);
     glm::mat4 projection;
 
     if (currentProj == ProjectionType::Perspective) {
@@ -100,6 +116,7 @@ void Engine::run() {
         glfwSwapBuffers(window);
         glfwPollEvents();
     }
+
     shutdown();
 }
 
@@ -125,66 +142,73 @@ void Engine::render() {
 
     ShapeRenderer::drawAxes(20.0f);
 
-    testCube.draw(); 
-    
-    glPushMatrix();
-        glTranslatef(4.0f, 0.0f, 0.0f);
-        ShapeRenderer::drawTriangle();
-    glPopMatrix();
+    testCube.draw();
 
-    glPushMatrix();
-        glTranslatef(-4.0f, 2.0f, 0.0f);
-        ShapeRenderer::drawPoints();
-    glPopMatrix();
+    testSphere.position = glm::vec3(5.0f, 0.0f, -5.0f);
+    testSphere.draw();
 
-    glPushMatrix();
-        glTranslatef(-4.0f, -2.0f, 0.0f);
-        ShapeRenderer::drawQuad();
-    glPopMatrix();
+    testPyramid.position = glm::vec3(-5.0f, -3.0f, 0.0f);
+    testPyramid.draw();
 }
 
 void Engine::update(float dt) {
-    if (glfwGetKey(window, GLFW_KEY_W) == GLFW_PRESS)
+    if (glfwGetKey(window, GLFW_KEY_W) == GLFW_PRESS) {
         camera.processKeyboard(0, dt);
-    if (glfwGetKey(window, GLFW_KEY_S) == GLFW_PRESS)
+    }
+    if (glfwGetKey(window, GLFW_KEY_S) == GLFW_PRESS) {
         camera.processKeyboard(1, dt);
-    if (glfwGetKey(window, GLFW_KEY_A) == GLFW_PRESS)
+    }
+    if (glfwGetKey(window, GLFW_KEY_A) == GLFW_PRESS) {
         camera.processKeyboard(2, dt);
-    if (glfwGetKey(window, GLFW_KEY_D) == GLFW_PRESS)
+    }
+    if (glfwGetKey(window, GLFW_KEY_D) == GLFW_PRESS) {
         camera.processKeyboard(3, dt);
+    }
 
     float moveSpeed = 5.0f * dt;
     float rotSpeed = 90.0f * dt;
     float scaleSpeed = 1.0f * dt;
 
-    if (glfwGetKey(window, GLFW_KEY_UP) == GLFW_PRESS)
+    if (glfwGetKey(window, GLFW_KEY_UP) == GLFW_PRESS) {
         testCube.position.y += moveSpeed;
-    if (glfwGetKey(window, GLFW_KEY_DOWN) == GLFW_PRESS)
+    }
+    if (glfwGetKey(window, GLFW_KEY_DOWN) == GLFW_PRESS) {
         testCube.position.y -= moveSpeed;
-    if (glfwGetKey(window, GLFW_KEY_RIGHT) == GLFW_PRESS)
+    }
+    if (glfwGetKey(window, GLFW_KEY_RIGHT) == GLFW_PRESS) {
         testCube.position.x += moveSpeed;
-    if (glfwGetKey(window, GLFW_KEY_LEFT) == GLFW_PRESS)
+    }
+    if (glfwGetKey(window, GLFW_KEY_LEFT) == GLFW_PRESS) {
         testCube.position.x -= moveSpeed;
-    if (glfwGetKey(window, GLFW_KEY_RIGHT_BRACKET) == GLFW_PRESS)
+    }
+    if (glfwGetKey(window, GLFW_KEY_RIGHT_BRACKET) == GLFW_PRESS) {
         testCube.position.z -= moveSpeed;
-    if (glfwGetKey(window, GLFW_KEY_BACKSLASH) == GLFW_PRESS)
+    }
+    if (glfwGetKey(window, GLFW_KEY_BACKSLASH) == GLFW_PRESS) {
         testCube.position.z += moveSpeed;
+    }
 
-    if (glfwGetKey(window, GLFW_KEY_Q) == GLFW_PRESS)
+    if (glfwGetKey(window, GLFW_KEY_Q) == GLFW_PRESS) {
         testCube.rotation.x += rotSpeed;
-    if (glfwGetKey(window, GLFW_KEY_E) == GLFW_PRESS)
+    }
+    if (glfwGetKey(window, GLFW_KEY_E) == GLFW_PRESS) {
         testCube.rotation.x -= rotSpeed;
-    if (glfwGetKey(window, GLFW_KEY_Z) == GLFW_PRESS)
+    }
+    if (glfwGetKey(window, GLFW_KEY_Z) == GLFW_PRESS) {
         testCube.rotation.y += rotSpeed;
-    if (glfwGetKey(window, GLFW_KEY_X) == GLFW_PRESS)
+    }
+    if (glfwGetKey(window, GLFW_KEY_X) == GLFW_PRESS) {
         testCube.rotation.y -= rotSpeed;
+    }
 
-    if (glfwGetKey(window, GLFW_KEY_EQUAL) == GLFW_PRESS)
+    if (glfwGetKey(window, GLFW_KEY_EQUAL) == GLFW_PRESS) {
         testCube.scale += glm::vec3(scaleSpeed);
+    }
     if (glfwGetKey(window, GLFW_KEY_MINUS) == GLFW_PRESS) {
         testCube.scale -= glm::vec3(scaleSpeed);
-        if (testCube.scale.x < 0.1f)
+        if (testCube.scale.x < 0.1f) {
             testCube.scale = glm::vec3(0.1f);
+        }
     }
 }
 
@@ -199,8 +223,10 @@ void Engine::handleMouseMove(double xpos, double ypos) {
         lastMouseY = ypos;
         firstMouse = false;
     }
+
     float xoffset = static_cast<float>(xpos - lastMouseX);
     float yoffset = static_cast<float>(lastMouseY - ypos);
+
     lastMouseX = xpos;
     lastMouseY = ypos;
 
@@ -226,9 +252,15 @@ void Engine::framebufferSizeCallback(GLFWwindow* window, int width, int height) 
 
 void Engine::keyCallback(GLFWwindow* window, int key, int scancode, int action, int mods) {
     if (action == GLFW_PRESS) {
-        if (key == GLFW_KEY_ESCAPE) glfwSetWindowShouldClose(window, true);
-        if (key == GLFW_KEY_P) instance().toggleProjection();
-        if (key == GLFW_KEY_K) instance().isWarnModel = !instance().isWarnModel;
+        if (key == GLFW_KEY_ESCAPE) {
+            glfwSetWindowShouldClose(window, true);
+        }
+        if (key == GLFW_KEY_P) {
+            instance().toggleProjection();
+        }
+        if (key == GLFW_KEY_K) {
+            instance().isWarnModel = !instance().isWarnModel;
+        }
         if (key == GLFW_KEY_L) {
             instance().isSmoothShading = !instance().isSmoothShading;
             glShadeModel(instance().isSmoothShading ? GL_SMOOTH : GL_FLAT);
