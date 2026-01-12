@@ -14,6 +14,7 @@ add_executable(engine3d
     src/Pyramid.cpp
     src/Camera.cpp
     src/Sphere.cpp
+    src/BitmapHandler.cpp
 )
 
 target_include_directories(engine3d PRIVATE 

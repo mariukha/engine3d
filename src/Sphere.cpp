@@ -41,6 +41,11 @@ void Sphere::generateGeometry(int sectors, int stacks) {
             normals.push_back(ny);
             normals.push_back(nz);
 
+            float s = (float)j / sectors;
+            float t = (float)i / stacks;
+            texCoords.push_back(s);
+            texCoords.push_back(t);
+
             colors.push_back(0.3f);
             colors.push_back(0.5f);
             colors.push_back(1.0f);

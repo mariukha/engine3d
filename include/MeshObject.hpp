@@ -8,15 +8,26 @@ protected:
     std::vector<float> vertices;
     std::vector<float> normals;
     std::vector<float> colors;
+    std::vector<float> texCoords;
     std::vector<unsigned int> indices;
 
+    GLuint textureID = 0;
     float shininess = 64.0f;
     float specular[4] = {1.0f, 1.0f, 1.0f, 1.0f};
 
 public:
+    void setTexture(GLuint id) { textureID = id; }
+
     virtual void draw() override {
         glPushMatrix();
         applyTransformations();
+
+        if (textureID != 0) {
+            glEnable(GL_TEXTURE_2D);
+            glBindTexture(GL_TEXTURE_2D, textureID);
+            glEnableClientState(GL_TEXTURE_COORD_ARRAY);
+            glTexCoordPointer(2, GL_FLOAT, 0, texCoords.data());
+        }
 
         glMaterialfv(GL_FRONT, GL_SPECULAR, specular);
         glMaterialf(GL_FRONT, GL_SHININESS, shininess);
@@ -27,7 +38,7 @@ public:
         glVertexPointer(3, GL_FLOAT, 0, vertices.data());
         glNormalPointer(GL_FLOAT, 0, normals.data());
 
-        if (!colors.empty()) {
+        if (!colors.empty() && textureID == 0) { 
             glEnableClientState(GL_COLOR_ARRAY);
             glColorPointer(3, GL_FLOAT, 0, colors.data());
         }
@@ -36,12 +47,13 @@ public:
             glDrawElements(GL_TRIANGLES, static_cast<int>(indices.size()), GL_UNSIGNED_INT, indices.data());
         }
 
-        if (!colors.empty()) {
-            glDisableClientState(GL_COLOR_ARRAY);
+        if (textureID != 0) {
+            glDisableClientState(GL_TEXTURE_COORD_ARRAY);
+            glDisable(GL_TEXTURE_2D);
         }
-
         glDisableClientState(GL_NORMAL_ARRAY);
         glDisableClientState(GL_VERTEX_ARRAY);
+        glDisableClientState(GL_COLOR_ARRAY);
 
         glPopMatrix();
     }

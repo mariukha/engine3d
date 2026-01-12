@@ -3,6 +3,7 @@
 #include "Cube.hpp"
 #include "Pyramid.hpp"
 #include "Sphere.hpp"
+#include "BitmapHandler.hpp"
 #include <glm/gtc/matrix_transform.hpp>
 #include <glm/gtc/type_ptr.hpp>
 
@@ -58,6 +59,16 @@ bool Engine::init(int width, int height, const char* title, bool fullscreen) {
     glShadeModel(GL_SMOOTH);
 
     updateProjection();
+
+    GLuint cubeTex = BitmapHandler::loadTexture("assets/cube.png");
+    testCube.setTexture(cubeTex);
+
+    GLuint pyramidTex = BitmapHandler::loadTexture("assets/pyramid.png");
+    testPyramid.setTexture(pyramidTex);
+
+    GLuint sphereTex = BitmapHandler::loadTexture("assets/sphere.png");
+    testSphere.setTexture(sphereTex);
+
     return true;
 }
 
