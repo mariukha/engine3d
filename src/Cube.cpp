@@ -22,10 +22,14 @@ Cube::Cube(float size) {
     };
 
     for (int i = 0; i < 6; ++i) {
-        texCoords.push_back(0.0f); texCoords.push_back(0.0f);
-        texCoords.push_back(1.0f); texCoords.push_back(0.0f);
-        texCoords.push_back(1.0f); texCoords.push_back(1.0f);
-        texCoords.push_back(0.0f); texCoords.push_back(1.0f);
+        texCoords.push_back(0.0f);
+        texCoords.push_back(0.0f);
+        texCoords.push_back(1.0f);
+        texCoords.push_back(0.0f);
+        texCoords.push_back(1.0f);
+        texCoords.push_back(1.0f);
+        texCoords.push_back(0.0f);
+        texCoords.push_back(1.0f);
     }
 
     colors = {

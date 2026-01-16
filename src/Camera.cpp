@@ -21,17 +21,11 @@ void Camera::processKeyboard(int direction, float deltaTime) {
 
     if (direction == 0) {
         Position += Front * velocity;
-    }
-
-    if (direction == 1) {
+    } else if (direction == 1) {
         Position -= Front * velocity;
-    }
-
-    if (direction == 2) {
+    } else if (direction == 2) {
         Position -= Right * velocity;
-    }
-
-    if (direction == 3) {
+    } else if (direction == 3) {
         Position += Right * velocity;
     }
 }

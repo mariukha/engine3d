@@ -14,6 +14,8 @@ add_executable(engine3d
     src/Pyramid.cpp
     src/Camera.cpp
     src/Sphere.cpp
+    src/Cylinder.cpp
+    src/Point.cpp
     src/BitmapHandler.cpp
 )
 
