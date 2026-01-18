@@ -7,7 +7,7 @@
 
 Cylinder::Cylinder(float radius, float height, int sectors)
     : radius(radius), height(height) {
-  generateGeometry(sectors);
+    generateGeometry(sectors);
 }
 
 void Cylinder::generateGeometry(int sectors) {
