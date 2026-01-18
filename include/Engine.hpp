@@ -8,7 +8,6 @@
 #include <vector>
 
 enum class ProjectionType { Perspective, Orthographic };
-
 enum class ObjectType { Cube, Cylinder, Sphere, Pyramid, Point };
 
 class Engine {
@@ -18,7 +17,6 @@ public:
   bool init(int width, int height, const char *title, bool fullscreen);
   void run();
   void shutdown();
-
   void setClearColor(float r, float g, float b);
   void toggleProjection();
 
@@ -27,16 +25,19 @@ public:
 
   void handleMouseMove(double xpos, double ypos);
   void handleMouseClick(int button, int action);
-
   void spawnObject();
 
 private:
   Engine() = default;
 
-  static void framebufferSizeCallback(GLFWwindow *window, int width, int height);
-  static void keyCallback(GLFWwindow *window, int key, int scancode, int action, int mods);
-  static void cursorPositionCallback(GLFWwindow *window, double xpos, double ypos);
-  static void mouseButtonCallback(GLFWwindow *window, int button, int action, int mods);
+  static void framebufferSizeCallback(GLFWwindow *window, int width,
+                                      int height);
+  static void keyCallback(GLFWwindow *window, int key, int scancode, int action,
+                          int mods);
+  static void cursorPositionCallback(GLFWwindow *window, double xpos,
+                                     double ypos);
+  static void mouseButtonCallback(GLFWwindow *window, int button, int action,
+                                  int mods);
 
   void updateProjection();
   void render();

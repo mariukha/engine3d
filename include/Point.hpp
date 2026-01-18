@@ -4,10 +4,10 @@
 
 class Point : public MeshObject {
 public:
-  Point(float size = 10.0f);
+  Point(float size = 5.0f);
 
-  void update(float dt) override;
   void draw() override;
+  void update(float dt) override;
 
 private:
   float pointSize;

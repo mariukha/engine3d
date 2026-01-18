@@ -2,6 +2,6 @@
 
 class UpdatableObject {
 public:
-    virtual ~UpdatableObject() = default;
-    virtual void update(float dt) = 0;
+  virtual ~UpdatableObject() = default;
+  virtual void update(float dt) = 0;
 };

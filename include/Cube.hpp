@@ -4,7 +4,6 @@
 
 class Cube : public MeshObject {
 public:
-    Cube(float size = 1.0f);
-
-    void update(float dt) override;
+  Cube(float size = 1.0f);
+  void update(float dt) override;
 };

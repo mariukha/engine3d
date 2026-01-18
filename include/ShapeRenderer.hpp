@@ -2,5 +2,5 @@
 
 class ShapeRenderer {
 public:
-    static void drawAxes(float length);
+  static void drawAxes(float length);
 };

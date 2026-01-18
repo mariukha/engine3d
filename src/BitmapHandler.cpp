@@ -1,6 +1,6 @@
 #define STB_IMAGE_IMPLEMENTATION
-#include "stb_image.h"
 #include "BitmapHandler.hpp"
+#include "stb_image.h"
 #include <iostream>
 
 #ifdef __APPLE__
@@ -12,31 +12,34 @@
 #include <GL/glu.h>
 #endif
 
-GLuint BitmapHandler::loadTexture(const std::string& filename) {
-    int width, height, channels;
+GLuint BitmapHandler::loadTexture(const std::string &filename) {
+  int width;
+  int height;
+  int channels;
 
-    unsigned char* data = stbi_load(filename.c_str(), &width, &height, &channels, 0);
-    
-    if (!data) {
-        std::cerr << "Failed to load texture: " << filename << std::endl;
-        return 0;
-    }
+  unsigned char *data =
+      stbi_load(filename.c_str(), &width, &height, &channels, 0);
 
-    GLuint textureID;
-    glGenTextures(1, &textureID);
-    glBindTexture(GL_TEXTURE_2D, textureID);
+  if (!data) {
+    std::cerr << "Failed to load texture: " << filename << std::endl;
+    return 0;
+  }
 
-    glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MIN_FILTER, GL_LINEAR_MIPMAP_LINEAR);
-    glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MAG_FILTER, GL_LINEAR);
-    
-    glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_WRAP_S, GL_REPEAT);
-    glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_WRAP_T, GL_REPEAT);
+  GLuint textureID;
+  glGenTextures(1, &textureID);
+  glBindTexture(GL_TEXTURE_2D, textureID);
+  glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MIN_FILTER,
+                  GL_LINEAR_MIPMAP_LINEAR);
+  glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MAG_FILTER, GL_LINEAR);
+  glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_WRAP_S, GL_REPEAT);
+  glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_WRAP_T, GL_REPEAT);
 
-    GLenum format = (channels == 4) ? GL_RGBA : GL_RGB;
+  GLenum format = (channels == 4) ? GL_RGBA : GL_RGB;
 
-    gluBuild2DMipmaps(GL_TEXTURE_2D, format, width, height, format, GL_UNSIGNED_BYTE, data);
+  gluBuild2DMipmaps(GL_TEXTURE_2D, format, width, height, format,
+                    GL_UNSIGNED_BYTE, data);
 
-    stbi_image_free(data);
-    return textureID;
-    
+  stbi_image_free(data);
+
+  return textureID;
 }
