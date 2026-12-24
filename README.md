@@ -1,10 +1,10 @@
-# engine3d
+# Skerry
 
 A small 3D engine in C++17 and OpenGL 3.3, with a scene editor and a sample game.
 
 ![Evening level of the sample game](docs/level3.jpg)
 
-A bigger game made with it: [small-cargo](https://github.com/mariukha/small-cargo).
+A skerry is a small rocky island. A bigger game made with the engine is full of them: [small-cargo](https://github.com/mariukha/small-cargo).
 
 ## What is in it
 
@@ -79,7 +79,7 @@ To make a level for the game, give one ball the tag `player`, one object the tag
 ## Your own project
 
 ```cmake
-add_subdirectory(engine3d)               # or FetchContent
+add_subdirectory(skerry)                 # or FetchContent
 add_executable(my-game main.cpp)
 target_link_libraries(my-game PRIVATE engine)
 ```
@@ -117,6 +117,6 @@ Limits: collision shapes are only boxes and spheres, there is no skeletal animat
 
 ## Authors
 
-Maksym Mariukha. The first version (OpenGL 2.1, still in the history) was a team project for a computer graphics course at Politechnika Świętokrzyska.
+Maksym Mariukha. The first version (OpenGL 2.1, still in the history) was a team project for a computer graphics course at Politechnika Świętokrzyska, made with Reznik, Labunskyi and Gładki.
 
 Other people's work in `third_party`: [Dear ImGui](https://github.com/ocornut/imgui), [cgltf](https://github.com/jkuhlmann/cgltf), [stb_image](https://github.com/nothings/stb), [JSON for Modern C++](https://github.com/nlohmann/json), [doctest](https://github.com/doctest/doctest), [miniaudio](https://github.com/mackron/miniaudio), OpenGL loader by [glad](https://github.com/Dav1dde/glad). The font is Karla (SIL Open Font License).

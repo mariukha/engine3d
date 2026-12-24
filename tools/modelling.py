@@ -218,7 +218,7 @@ class Model:
         return self
 
     def save(self, path):
-        gltf = {"asset": {"version": "2.0", "generator": "engine3d tools"}, "scene": 0, "scenes": [{"nodes": [0]}],
+        gltf = {"asset": {"version": "2.0", "generator": "Skerry tools"}, "scene": 0, "scenes": [{"nodes": [0]}],
                 "nodes": [{"mesh": 0}], "meshes": [{"primitives": []}], "materials": [], "accessors": [],
                 "bufferViews": [], "buffers": []}
         blob = bytearray()

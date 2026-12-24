@@ -14,7 +14,7 @@ int main(int argc, char **argv) {
       folder = words[0];
       words.erase(words.begin());
     }
-    Window window("engine3d editor", 1440, 860);
+    Window window("Skerry editor", 1440, 860);
     Assets assets(folder);
     Renderer renderer(assets);
     Editor editor(window, assets, renderer);
