@@ -26,6 +26,7 @@ public:
   void handleMouseMove(double xpos, double ypos);
   void handleMouseClick(int button, int action);
   void spawnObject();
+  void loadDemoScene();
 
 private:
   Engine() = default;

@@ -155,6 +155,25 @@ void Engine::spawnObject() {
   }
 }
 
+void Engine::loadDemoScene() {
+  auto add = [this](std::unique_ptr<MeshObject> obj, GLuint texture,
+                    glm::vec3 position, glm::vec3 rotation) {
+    obj->setTexture(texture);
+    obj->position = position;
+    obj->rotation = rotation;
+    objects.push_back(std::move(obj));
+  };
+
+  add(std::make_unique<Cube>(2.0f), cubeTexture, {-4.5f, 0.0f, 0.0f},
+      {20.0f, 30.0f, 0.0f});
+  add(std::make_unique<Sphere>(1.4f, 36, 18), sphereTexture,
+      {-1.5f, 0.0f, 0.0f}, {15.0f, 0.0f, 0.0f});
+  add(std::make_unique<Cylinder>(1.0f, 2.8f, 36), cylinderTexture,
+      {1.5f, 0.0f, 0.0f}, {15.0f, 0.0f, 0.0f});
+  add(std::make_unique<Pyramid>(1.3f), pyramidTexture, {4.5f, 0.0f, 0.0f},
+      {15.0f, -25.0f, 0.0f});
+}
+
 void Engine::run() {
   double lastTime = glfwGetTime();
 

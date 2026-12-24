@@ -8,6 +8,7 @@ int main() {
   }
 
   eng.setClearColor(0.2f, 0.2f, 0.2f);
+  eng.loadDemoScene();
   eng.run();
 
   return 0;
