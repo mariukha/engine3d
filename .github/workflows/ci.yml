@@ -1,0 +1,31 @@
+name: CI
+
+on: [push, pull_request]
+
+jobs:
+  build:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, macos-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - if: runner.os == 'Linux'
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y libglfw3-dev libglm-dev libgl1-mesa-dev libgl1-mesa-dri xvfb
+      - if: runner.os == 'macOS'
+        run: brew install glfw glm
+      - run: cmake -S . -B build
+      - run: cmake --build build -j
+      - run: ctest --test-dir build --output-on-failure
+      - name: The game and the editor start
+        if: runner.os == 'Linux'
+        # They run until they are stopped, so "timeout" ending them (124) is the good result.
+        run: |
+          for program in marble editor; do
+            code=0
+            timeout 20 xvfb-run -a -s "-screen 0 1280x800x24" build/$program || code=$?
+            test $code -eq 124
+          done
