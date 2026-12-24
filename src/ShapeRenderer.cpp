@@ -15,7 +15,9 @@ void ShapeRenderer::drawAxes(float length) {
   glVertexPointer(3, GL_FLOAT, 0, vertices);
   glColorPointer(3, GL_FLOAT, 0, colors);
 
+  glDisable(GL_LIGHTING);
   glDrawArrays(GL_LINES, 0, 6);
+  glEnable(GL_LIGHTING);
 
   glDisableClientState(GL_COLOR_ARRAY);
   glDisableClientState(GL_VERTEX_ARRAY);

@@ -63,4 +63,4 @@ void Cylinder::draw() {
   glPopMatrix();
 }
 
-void Cylinder::update(float dt) {}
+void Cylinder::update(float) {}

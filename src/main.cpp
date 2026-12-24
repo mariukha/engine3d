@@ -1,6 +1,6 @@
 #include "Engine.hpp"
 
-int main(int argc, char **argv) {
+int main() {
   Engine &eng = Engine::instance();
 
   if (!eng.init(1024, 768, "engine3d", false)) {

@@ -49,6 +49,7 @@ add_executable(engine3d
 target_include_directories(engine3d PRIVATE 
     ${CMAKE_CURRENT_SOURCE_DIR}/include
 )
+target_compile_definitions(engine3d PRIVATE ASSETS_DIR="${CMAKE_CURRENT_SOURCE_DIR}/assets")
 
 if(APPLE)
     target_compile_definitions(engine3d PRIVATE GL_SILENCE_DEPRECATION)

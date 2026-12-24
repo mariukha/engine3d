@@ -53,24 +53,21 @@ private:
   float clearG = 0.2f;
   float clearB = 0.2f;
 
-  bool isMousePressed = false;
   double lastMouseX = 0.0;
   double lastMouseY = 0.0;
-  float rotX = 0.0f;
-  float rotY = 0.0f;
 
   Camera camera;
   bool firstMouse = true;
 
-  bool isWarnModel = false;
+  bool spotlightEnabled = false;
 
-  float lightPos[4] = {2.0f, 5.0f, 5.0f, 1.0f};
+  float lightPos[4] = {4.0f, 8.0f, 14.0f, 1.0f};
   float ambientColor[4] = {0.2f, 0.2f, 0.2f, 1.0f};
   float diffuseColor[4] = {0.8f, 0.8f, 0.8f, 1.0f};
   float specularColor[4] = {1.0f, 1.0f, 1.0f, 1.0f};
 
-  float spotDir[3] = {0.0f, -1.0f, 0.0f};
-  float spotCutoff = 45.0f;
+  float spotDir[3] = {-4.0f, -8.0f, -14.0f};
+  float spotCutoff = 18.0f;
   float spotExponent = 5.0f;
 
   bool isSmoothShading = true;

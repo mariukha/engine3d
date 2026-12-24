@@ -42,4 +42,4 @@ Cube::Cube(float size) {
              16, 17, 18, 18, 19, 16, 20, 21, 22, 22, 23, 20};
 }
 
-void Cube::update(float dt) {}
+void Cube::update(float) {}

@@ -61,4 +61,4 @@ Pyramid::Pyramid(float size) {
   }
 }
 
-void Pyramid::update(float dt) {}
+void Pyramid::update(float) {}

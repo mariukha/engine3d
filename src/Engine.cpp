@@ -54,10 +54,10 @@ bool Engine::init(int width, int height, const char *title, bool fullscreen) {
 
   updateProjection();
 
-  cubeTexture = BitmapHandler::loadTexture("assets/cube.png");
-  cylinderTexture = BitmapHandler::loadTexture("assets/cylinder.png");
-  pyramidTexture = BitmapHandler::loadTexture("assets/pyramid.png");
-  sphereTexture = BitmapHandler::loadTexture("assets/sphere.png");
+  cubeTexture = BitmapHandler::loadTexture(ASSETS_DIR "/cube.png");
+  cylinderTexture = BitmapHandler::loadTexture(ASSETS_DIR "/cylinder.png");
+  pyramidTexture = BitmapHandler::loadTexture(ASSETS_DIR "/pyramid.png");
+  sphereTexture = BitmapHandler::loadTexture(ASSETS_DIR "/sphere.png");
 
   return true;
 }
@@ -185,7 +185,7 @@ void Engine::render() {
   glLightfv(GL_LIGHT0, GL_DIFFUSE, diffuseColor);
   glLightfv(GL_LIGHT0, GL_SPECULAR, specularColor);
 
-  if (isWarnModel) {
+  if (spotlightEnabled) {
     glLightfv(GL_LIGHT0, GL_SPOT_DIRECTION, spotDir);
     glLightf(GL_LIGHT0, GL_SPOT_CUTOFF, spotCutoff);
     glLightf(GL_LIGHT0, GL_SPOT_EXPONENT, spotExponent);
@@ -302,8 +302,6 @@ void Engine::handleMouseMove(double xpos, double ypos) {
 void Engine::handleMouseClick(int button, int action) {
   if (button == GLFW_MOUSE_BUTTON_LEFT) {
     if (action == GLFW_PRESS) {
-      isMousePressed = true;
-
       bool shiftPressed =
           glfwGetKey(window, GLFW_KEY_LEFT_SHIFT) == GLFW_PRESS ||
           glfwGetKey(window, GLFW_KEY_RIGHT_SHIFT) == GLFW_PRESS;
@@ -332,22 +330,18 @@ void Engine::handleMouseClick(int button, int action) {
       } else {
         spawnObject();
       }
-    } else if (action == GLFW_RELEASE) {
-      isMousePressed = false;
     }
   }
 }
 
-void Engine::framebufferSizeCallback(GLFWwindow *window, int width,
-                                     int height) {
+void Engine::framebufferSizeCallback(GLFWwindow *, int width, int height) {
   glViewport(0, 0, width, height);
   instance().windowWidth = width;
   instance().windowHeight = height;
   instance().updateProjection();
 }
 
-void Engine::keyCallback(GLFWwindow *window, int key, int scancode, int action,
-                         int mods) {
+void Engine::keyCallback(GLFWwindow *window, int key, int, int action, int) {
   if (action == GLFW_PRESS) {
     if (key == GLFW_KEY_ESCAPE) {
       glfwSetWindowShouldClose(window, true);
@@ -358,7 +352,7 @@ void Engine::keyCallback(GLFWwindow *window, int key, int scancode, int action,
     }
 
     if (key == GLFW_KEY_K) {
-      instance().isWarnModel = !instance().isWarnModel;
+      instance().spotlightEnabled = !instance().spotlightEnabled;
     }
 
     if (key == GLFW_KEY_L) {
@@ -421,10 +415,10 @@ void Engine::keyCallback(GLFWwindow *window, int key, int scancode, int action,
   }
 }
 
-void Engine::cursorPositionCallback(GLFWwindow *window, double xpos, double ypos) {
+void Engine::cursorPositionCallback(GLFWwindow *, double xpos, double ypos) {
   instance().handleMouseMove(xpos, ypos);
 }
 
-void Engine::mouseButtonCallback(GLFWwindow *window, int button, int action, int mods) {
+void Engine::mouseButtonCallback(GLFWwindow *, int button, int action, int) {
   instance().handleMouseClick(button, action);
 }

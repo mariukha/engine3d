@@ -9,6 +9,6 @@ class GameObject : public UpdatableObject,
                    public TransformableObject {
 public:
   virtual ~GameObject() = default;
-  virtual void update(float dt) override {}
+  virtual void update(float) override {}
   virtual void draw() override = 0;
 };

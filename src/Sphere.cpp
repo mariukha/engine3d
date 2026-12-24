@@ -37,6 +37,8 @@ void Sphere::draw() {
     glColor3f(colors[0], colors[1], colors[2]);
   }
 
+  // GLU puts the poles on the Z axis; turn them upright.
+  glRotatef(-90.0f, 1.0f, 0.0f, 0.0f);
   gluSphere(quadric, radius, sectors, stacks);
 
   if (textureID != 0) {
@@ -46,4 +48,4 @@ void Sphere::draw() {
   glPopMatrix();
 }
 
-void Sphere::update(float dt) {}
+void Sphere::update(float) {}
